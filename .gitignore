@@ -1,0 +1,33 @@
+﻿# Node.js / pnpm
+node_modules/
+.pnpm-store/
+
+# Turborepo
+.turbo/
+
+# Next.js
+.next/
+out/
+
+# Build outputs
+dist/
+coverage/
+
+# .NET
+**/bin/
+**/obj/
+.vs/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.idea/
+.DS_Store
+Thumbs.db
+
+# Umbraco local configuration
+/apps/cms/appsettings.json
+/apps/cms/appsettings.*.json
