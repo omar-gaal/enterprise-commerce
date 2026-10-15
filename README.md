@@ -25,7 +25,7 @@ enterprise-commerce/
   pnpm-workspace.yaml
   turbo.json
   README.md
-.
+
 ## CMS
 
 Located in apps/cms.
