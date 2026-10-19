@@ -6,6 +6,7 @@ WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 builder.CreateUmbracoBuilder()
     .AddBackOffice()
     .AddWebsite()
+    .AddDeliveryApi() // Enable Content Delivery API
     .AddUmbracoCommerce(commerceBuilder =>
     {
         commerceBuilder.AddSQLite();
