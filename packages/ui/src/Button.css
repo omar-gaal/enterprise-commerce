@@ -1,0 +1,17 @@
+
+.ui-button {
+  padding: 0.625rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+
+  background-color: var(--ui-button-bg, #2563eb);
+  color: var(--ui-button-text, #ffffff);
+
+  font: inherit;
+  cursor: pointer;
+}
+
+.ui-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
