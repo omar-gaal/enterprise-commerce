@@ -2,6 +2,7 @@ import { getProducts } from "../../lib/umbraco/client";
 import styles from "./page.module.css";
 import {Suspense} from "react";
 import { ProductCard } from "../../components/products/ProductCard";
+import {Button} from "@enterprise/ui";
 
 async function ProductPreview() {
   const data = await getProducts()
@@ -49,6 +50,7 @@ export default async function Home() {
       <main className={styles.main}>
         <Suspense fallback={<p>Loading products...</p>}>
          <ProductPreview />
+         <Button>Click Me</Button>
         </Suspense>
       </main>
     </div>
