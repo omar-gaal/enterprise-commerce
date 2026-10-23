@@ -4,8 +4,15 @@
   border: 1px solid transparent;
   border-radius: 0.375rem;
 
-  background-color: var(--ui-button-bg, #2563eb);
-  color: var(--ui-button-text, #ffffff);
+  background-color: var(
+  --ui-button-bg,
+  var(--ui-color-action-primary, #2563eb)
+);
+
+color: var(
+  --ui-button-text,
+  var(--ui-color-on-action-primary, #ffffff)
+);
 
   font: inherit;
   cursor: pointer;
