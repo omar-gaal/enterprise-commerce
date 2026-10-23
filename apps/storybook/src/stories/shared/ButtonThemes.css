@@ -1,0 +1,16 @@
+
+.theme-orange {
+  --ui-button-bg: #c2410c;
+  --ui-button-text: #ffffff;
+}
+
+
+.theme-b2b {
+  --ui-color-action-primary: #1e3a5f;
+  --ui-color-on-action-primary: #ffffff;
+}
+
+.theme-b2c {
+  --ui-color-action-primary: #c2410c;
+  --ui-color-on-action-primary: #ffffff;
+}
