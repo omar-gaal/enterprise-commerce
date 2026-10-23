@@ -2,6 +2,7 @@
 import "./ButtonThemes.css";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "@enterprise/ui";
+import "../../styles/themes.css";
 
 
 const meta = {
