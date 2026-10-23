@@ -1,7 +1,7 @@
 
+import "./ButtonThemes.css";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "@enterprise/ui";
-import type { CSSProperties } from "react";
 
 
 const meta = {
@@ -40,14 +40,29 @@ export const CustomColors: Story = {
   },
   render: (args) => (
     <div
-      style={
-        {
-          "--ui-button-bg": "#c2410c",
-          "--ui-button-text": "#ffffff",
-        } as CSSProperties
-      }
+      className="theme-orange"
     >
       <Button {...args} />
     </div>
   ),
 };
+
+
+export const ThemeComparison: Story = {
+  args: {
+    children: "Add to cart",
+  },
+
+  render: (args) => (
+     <div style={{ display: "flex", gap: "2rem" }}>
+      <div className="theme-b2b">
+        <p>B2B Theme</p>
+        <Button {...args} />
+      </div>
+      <div className="theme-b2c">
+        <p>B2C Theme</p>
+        <Button {...args} />
+      </div>
+    </div>
+  ),
+}
