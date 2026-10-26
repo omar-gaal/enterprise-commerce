@@ -3,6 +3,7 @@ import styles from "./page.module.css";
 import {Suspense} from "react";
 import { ProductCard } from "../../components/products/ProductCard";
 import {Button} from "@enterprise/ui";
+import { getUmbracoMediaUrl } from "../lib/umbraco/media";
 
 async function ProductPreview() {
   const data = await getProducts()
@@ -23,7 +24,7 @@ async function ProductPreview() {
           product.properties.productImage?.[0]?.url;
 
         const imageUrl = imagePath
-          ? new URL(imagePath, cmsUrl).toString()
+          ? getUmbracoMediaUrl(imagePath, cmsUrl)
           : undefined;
 
         return (
