@@ -1,5 +1,7 @@
-import { ProductPrice } from "../../types/product";
+
+import type { ProductPrice } from "../../types/product";
 import Image from "next/image";
+import styles from "./ProductCard.module.css";
 
 type ProductCardProps = {
   name: string;
@@ -17,14 +19,28 @@ export function ProductCard({
   imageUrl,
 }: ProductCardProps) {
   return (
-    <article>
-      <h2>{name}</h2>
-      <p>{description}</p>
+    <article className={styles.card}>
       {imageUrl && (
-        <Image src={imageUrl} alt={name} width={320} height={320}  />
-      )}{" "}
+        <Image
+          src={imageUrl}
+          alt={name}
+          width={320}
+          height={320}
+          className={styles.image}
+        />
+      )}
+
+      <h2 className={styles.title}>{name}</h2>
+
+      <p className={styles.description}>
+        {description}
+      </p>
+
       <small>SKU: {sku}</small>
-      <small>Price: ${price[0].value ?? "Not available"} </small>
+
+      <p className={styles.price}>
+        Price: {price[0]?.value ?? "Not available"}
+      </p>
     </article>
   );
 }
