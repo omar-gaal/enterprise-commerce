@@ -1,6 +1,10 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* change color from shared button */
+  --ui-color-action-primary: #1e3a5f;
+  --ui-color-on-action-primary: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
