@@ -5,6 +5,12 @@
   /* change color from shared button */
   --ui-color-action-primary: #1e3a5f;
   --ui-color-on-action-primary: #ffffff;
+
+  /* Shared ProductCard semantic tokens */
+  --ui-color-surface: #f1f5f9;
+  --ui-color-text: #0f172a;
+  --ui-color-border: #94a3b8;
+
 }
 
 @media (prefers-color-scheme: dark) {

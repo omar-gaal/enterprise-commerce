@@ -1,8 +1,13 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  /* Shared Button tokens */
   --ui-color-action-primary: #c2410c;
   --ui-color-on-action-primary: #ffffff;
+  /* Shared ProductCard semantic tokens */
+  --ui-color-surface: #fff7ed;
+  --ui-color-text: #292524;
+  --ui-color-border: #fdba74;
 }
 
 @media (prefers-color-scheme: dark) {
