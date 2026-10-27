@@ -1,0 +1,45 @@
+
+.ui-product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  width: 100%;
+  max-width: 400px;
+  padding: 24px;
+
+  background-color: var(
+    --ui-product-card-bg,
+    var(--ui-color-surface, #ffffff)
+  );
+
+  color: var(
+    --ui-product-card-text,
+    var(--ui-color-text, #111827)
+  );
+
+  border: 1px solid var(
+    --ui-product-card-border,
+    var(--ui-color-border, #e5e7eb)
+  );
+
+  border-radius: 12px;
+}
+
+.ui-product-card__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.ui-product-card__description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ui-product-card__price {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
