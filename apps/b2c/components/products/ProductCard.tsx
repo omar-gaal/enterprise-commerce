@@ -30,6 +30,7 @@ export function ProductCard({
             alt={name}
             width={320}
             height={320}
+            loading="eager"
             className={styles.image}
           />
         ) : undefined
