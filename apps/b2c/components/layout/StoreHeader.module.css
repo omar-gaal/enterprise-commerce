@@ -1,0 +1,44 @@
+.header {
+  background-color: var(--ui-color-surface, #ffffff);
+  border-bottom: 1px solid var(--ui-color-border, #e5e7eb);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.25rem 2rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand {
+  color: var(--ui-color-text, #292524);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navLink {
+  color: var(--ui-color-action-primary, #c2410c);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.navLink:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    font-size: 1.25rem;
+  }
+}
