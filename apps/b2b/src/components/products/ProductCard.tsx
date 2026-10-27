@@ -1,6 +1,8 @@
 
-import { Button } from "@enterprise/ui";
-import styles from "./ProductCard.module.css";
+import {
+  Button,
+  ProductCard as SharedProductCard,
+} from "@enterprise/ui";
 
 type ProductCardProps = {
   name: string;
@@ -18,16 +20,14 @@ export function ProductCard({
   actionLabel,
 }: ProductCardProps) {
   return (
-    <article className={styles.card}>
-      <h2 className={styles.title}>{name}</h2>
-
-      <p className={styles.description}>{description}</p>
-
-      <span className={styles.sku}>SKU: {sku}</span>
-
-      <p className={styles.price}>{priceLabel}</p>
+    <SharedProductCard
+      name={name}
+      description={description}
+      priceLabel={priceLabel}
+    >
+      <p>SKU: {sku}</p>
 
       <Button>{actionLabel}</Button>
-    </article>
+    </SharedProductCard>
   );
 }
