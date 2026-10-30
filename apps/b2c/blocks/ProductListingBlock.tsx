@@ -1,6 +1,6 @@
 
 import { getProducts } from "../lib/umbraco/client";
-import { getUmbracoMediaUrl } from "../src/lib/umbraco/media";
+import { getUmbracoMediaUrl } from "../lib/umbraco/media";
 import { ProductCard } from "../components/products/ProductCard";
 import styles from "./ProductListingBlock.module.css";
 
