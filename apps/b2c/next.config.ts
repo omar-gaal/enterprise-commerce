@@ -1,14 +1,16 @@
 
 import type { NextConfig } from "next";
 
-const isDevelopment = process.env.NODE_ENV === "development";
+const allowLocalUmbracoImages =
+  process.env.NODE_ENV === "development" ||
+  process.env.ALLOW_LOCAL_UMBRACO_IMAGES === "true";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
 
   images: {
-    remotePatterns: isDevelopment
+    remotePatterns: allowLocalUmbracoImages
       ? [
           {
             protocol: "http",
@@ -19,7 +21,7 @@ const nextConfig: NextConfig = {
         ]
       : [],
 
-    dangerouslyAllowLocalIP: isDevelopment,
+    dangerouslyAllowLocalIP: allowLocalUmbracoImages,
   },
 };
 
