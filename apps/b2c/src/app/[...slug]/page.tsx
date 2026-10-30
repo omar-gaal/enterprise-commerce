@@ -1,5 +1,6 @@
 
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { getPageByPath } from "../../../lib/umbraco/client";
 import { PageResolver } from "../../../resolvers/PageResolver";
 
@@ -9,9 +10,7 @@ type CmsRouteProps = {
   }>;
 };
 
-export default async function CmsPage({
-  params,
-}: CmsRouteProps) {
+async function CmsDynamicContent({ params }: CmsRouteProps) {
   const { slug } = await params;
 
   const path = `/${slug.join("/")}/`;
@@ -23,4 +22,12 @@ export default async function CmsPage({
   }
 
   return <PageResolver page={page} />;
+}
+
+export default function CmsPage({ params }: CmsRouteProps) {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <CmsDynamicContent params={params} />
+    </Suspense>
+  );
 }
