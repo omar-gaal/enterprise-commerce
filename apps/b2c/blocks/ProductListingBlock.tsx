@@ -1,4 +1,3 @@
-
 import { getProducts } from "../lib/umbraco/client";
 import { getUmbracoMediaUrl } from "../lib/umbraco/media";
 import { ProductCard } from "../components/products/ProductCard";
@@ -19,8 +18,7 @@ export async function ProductListingBlock({
 
       <div className={styles.productGrid}>
         {data.items.map((product) => {
-          const imagePath =
-            product.properties.productImage?.[0]?.url;
+          const imagePath = product.properties.productImage?.[0]?.url;
 
           const imageUrl = getUmbracoMediaUrl(imagePath);
 
@@ -30,7 +28,10 @@ export async function ProductListingBlock({
               name={product.name}
               sku={product.properties.sku}
               description={product.properties.description}
-              priceLabel="Price coming soon"
+              priceLabel={
+                product.properties.price?.[0]?.value?.toString() ??
+                "Price coming soon"
+              }
               imageUrl={imageUrl}
             />
           );
