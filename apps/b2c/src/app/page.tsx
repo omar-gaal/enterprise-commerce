@@ -1,55 +1,23 @@
+
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { getProducts } from "../../lib/umbraco/client";
-import { getUmbracoMediaUrl } from "../lib/umbraco/media";
-import { ProductCard } from "../../components/products/ProductCard";
-import styles from "./page.module.css";
+import { getPageByPath } from "../../lib/umbraco/client";
+import { PageResolver } from "../../resolvers/PageResolver";
 
-async function ProductPreview() {
-  const data = await getProducts();
+async function CmsHomeContent() {
+  const page = await getPageByPath("/home/");
 
-  const cmsUrl = process.env.UMBRACO_API_URL;
-
-  if (!cmsUrl) {
-    throw new Error("CMS URL is not configured");
+  if (!page) {
+    notFound();
   }
 
-  return (
-    <section>
-      <h1>Our Products</h1>
-
-      <div className={styles.productGrid}>
-        {data.items.map((product) => {
-          const imagePath =
-            product.properties.productImage?.[0]?.url;
-
-          const imageUrl = imagePath
-            ? getUmbracoMediaUrl(imagePath, cmsUrl)
-            : undefined;
-
-          return (
-            <ProductCard
-              key={product.id}
-              name={product.name}
-              sku={product.properties.sku}
-              description={product.properties.description}
-              priceLabel="Price coming soon"
-              imageUrl={imageUrl}
-            />
-          );
-        })}
-      </div>
-    </section>
-  );
+  return <PageResolver page={page} />;
 }
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Suspense fallback={<p>Loading products...</p>}>
-          <ProductPreview />
-        </Suspense>
-      </main>
-    </div>
+    <Suspense fallback={<div>Loading...</div>}>
+      <CmsHomeContent />
+    </Suspense>
   );
 }
