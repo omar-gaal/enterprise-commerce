@@ -1,0 +1,24 @@
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+.main {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 64px 24px;
+}
+
+.title {
+  margin-bottom: 24px;
+}
+
+@media (max-width: 600px) {
+  .main {
+    padding: 32px 16px;
+  }
+}

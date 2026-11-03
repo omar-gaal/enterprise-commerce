@@ -1,7 +1,7 @@
 
 export interface ProductPrice {
   currencyId: string;
-  value: number;
+  value: number | string;
 }
 
 export interface ProductImage {

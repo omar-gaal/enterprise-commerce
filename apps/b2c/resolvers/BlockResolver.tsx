@@ -1,34 +1,41 @@
 
-import type { UmbracoBlock } from "../types/cms";
-import { ProductListingBlock } from "../blocks/ProductListingBlock";
+import type { ComponentType } from "react";
+import type {
+  UmbracoBlock,
+  UmbracoBlockContent,
+} from "../types/cms";
+
+import { HeroBlockAdapter } from "../blocks/HeroBlockAdapter";
+import { ProductListingBlockAdapter } from "../blocks/ProductListingBlockAdapter";
 
 type BlockResolverProps = {
   block: UmbracoBlock;
 };
 
+type BlockAdapterProps = {
+  properties: UmbracoBlockContent["properties"];
+};
+
+const blockRegistry: Record<
+  string,
+  ComponentType<BlockAdapterProps>
+> = {
+  heroBlock: HeroBlockAdapter,
+  productListingBlock: ProductListingBlockAdapter,
+};
+
 export function BlockResolver({ block }: BlockResolverProps) {
   const { content } = block;
 
-  switch (content.contentType) {
-    case "productListingBlock": {
-      const heading = content.properties.heading;
+  const BlockComponent = blockRegistry[content.contentType];
 
-      return (
-        <ProductListingBlock
-          heading={
-            typeof heading === "string"
-              ? heading
-              : "Products"
-          }
-        />
-      );
-    }
+  if (!BlockComponent) {
+    console.warn(
+      `Unknown Umbraco block type: ${content.contentType}`
+    );
 
-    default:
-      console.warn(
-        `Unknown Umbraco block type: ${content.contentType}`
-      );
-
-      return null;
+    return null;
   }
+
+  return <BlockComponent properties={content.properties} />;
 }
