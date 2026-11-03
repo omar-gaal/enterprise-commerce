@@ -1,6 +1,7 @@
 
 import type { UmbracoBlock } from "../types/cms";
 import { ProductListingBlock } from "../blocks/ProductListingBlock";
+import { HeroBlockAdapter } from "../blocks/HeroBlockAdapter";
 
 type BlockResolverProps = {
   block: UmbracoBlock;
@@ -23,6 +24,11 @@ export function BlockResolver({ block }: BlockResolverProps) {
         />
       );
     }
+
+    case "heroBlock":
+      return (
+        <HeroBlockAdapter properties={content.properties} />
+      );
 
     default:
       console.warn(
