@@ -4,6 +4,7 @@ import { ProductCard as SharedProductCard } from "@enterprise/ui";
 import styles from "./ProductCard.module.css";
 
 type ProductCardProps = {
+  productReference: string;
   name: string;
   sku: string;
   description: string;
