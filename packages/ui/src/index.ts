@@ -1,4 +1,9 @@
-export { Button } from "./Button";
-export type { ButtonProps } from "./Button";
-export { ProductCard } from "./ProductCard";
-export type { ProductCardProps } from "./ProductCard";
+
+export { Button } from "./Button/Button";
+export type { ButtonProps } from "./Button/Button";
+
+export { ProductCard } from "./ProductCard/ProductCard";
+export type { ProductCardProps } from "./ProductCard/ProductCard";
+
+export { ShoppingBagIcon } from "./icons/ShoppingBagIcon";
+export type { ShoppingBagIconProps } from "./icons/ShoppingBagIcon";
