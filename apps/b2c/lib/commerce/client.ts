@@ -96,3 +96,60 @@ export async function addProductToCart(
     );
   }
 }
+
+
+
+export async function getCartQuantity(
+  orderId: string
+): Promise<number | null> {
+  if (!UMBRACO_API_URL) {
+    throw new Error("UMBRACO_API_URL is not configured");
+  }
+
+  if (!COMMERCE_API_KEY) {
+    throw new Error("UMBRACO_COMMERCE_API_KEY is not configured");
+  }
+
+  const url = new URL(
+    `/umbraco/commerce/storefront/api/v1/order/${encodeURIComponent(orderId)}`,
+    UMBRACO_API_URL
+  );
+
+  // Only retrieve the quantity needed by the header.
+  url.searchParams.set("fields", "totalQuantity");
+
+  const response = await fetch(url.toString(), {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+      "Api-Key": COMMERCE_API_KEY,
+      Store: STORE_ALIAS,
+    },
+    cache: "no-store",
+  });
+
+  if (response.status === 404) {
+    return null;
+  }
+
+  if (!response.ok) {
+    throw new Error(
+      `Failed to fetch cart quantity: ${response.status} ${response.statusText}`
+    );
+  }
+
+  const data: unknown = await response.json();
+
+  if (
+    typeof data !== "object" ||
+    data === null ||
+    !("totalQuantity" in data) ||
+    typeof data.totalQuantity !== "number" ||
+    !Number.isFinite(data.totalQuantity) ||
+    data.totalQuantity < 0
+  ) {
+    throw new Error("Invalid cart quantity response");
+  }
+
+  return data.totalQuantity;
+}
