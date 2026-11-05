@@ -1,6 +1,7 @@
 
 import Image from "next/image";
 import { ProductCard as SharedProductCard } from "@enterprise/ui";
+import { addToCartAction } from "../../lib/commerce/actions";
 import styles from "./ProductCard.module.css";
 
 type ProductCardProps = {
@@ -13,6 +14,7 @@ type ProductCardProps = {
 };
 
 export function ProductCard({
+  productReference,
   name,
   sku,
   description,
@@ -38,6 +40,18 @@ export function ProductCard({
       }
     >
       <small>SKU: {sku}</small>
+
+      <form action={addToCartAction}>
+        <input
+          type="hidden"
+          name="productReference"
+          value={productReference}
+        />
+
+        <button type="submit">
+          Add to Cart
+        </button>
+      </form>
     </SharedProductCard>
   );
 }
