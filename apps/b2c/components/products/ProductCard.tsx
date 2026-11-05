@@ -1,6 +1,9 @@
 
 import Image from "next/image";
-import { ProductCard as SharedProductCard } from "@enterprise/ui";
+import {
+  Button,
+  ProductCard as SharedProductCard,
+} from "@enterprise/ui";
 import { addToCartAction } from "../../lib/commerce/actions";
 import styles from "./ProductCard.module.css";
 
@@ -48,9 +51,9 @@ export function ProductCard({
           value={productReference}
         />
 
-        <button type="submit">
+        <Button type="submit">
           Add to Cart
-        </button>
+        </Button>
       </form>
     </SharedProductCard>
   );
