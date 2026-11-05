@@ -1,0 +1,57 @@
+
+import "server-only";
+
+const UMBRACO_API_URL = process.env.UMBRACO_API_URL;
+const COMMERCE_API_KEY = process.env.UMBRACO_COMMERCE_API_KEY;
+
+const STORE_ALIAS = "headlessCommerceStore";
+
+export type CommerceCart = {
+  id: string;
+};
+
+export async function createCart(): Promise<CommerceCart> {
+  if (!UMBRACO_API_URL) {
+    throw new Error("UMBRACO_API_URL is not configured");
+  }
+
+  if (!COMMERCE_API_KEY) {
+    throw new Error("UMBRACO_COMMERCE_API_KEY is not configured");
+  }
+
+  const url = new URL(
+    "/umbraco/commerce/storefront/api/v1/orders",
+    UMBRACO_API_URL
+  );
+
+  const response = await fetch(url.toString(), {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      "Api-Key": COMMERCE_API_KEY,
+      Store: STORE_ALIAS,
+    },
+    body: JSON.stringify({}),
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      `Failed to create cart: ${response.status} ${response.statusText}`
+    );
+  }
+
+  const data: unknown = await response.json();
+
+  if (
+    typeof data !== "object" ||
+    data === null ||
+    !("id" in data) ||
+    typeof data.id !== "string"
+  ) {
+    throw new Error("Invalid cart response from Umbraco Commerce");
+  }
+
+  return { id: data.id };
+}
