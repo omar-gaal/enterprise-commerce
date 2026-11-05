@@ -55,3 +55,44 @@ export async function createCart(): Promise<CommerceCart> {
 
   return { id: data.id };
 }
+
+
+
+export async function addProductToCart(
+  orderId: string,
+  productReference: string
+): Promise<void> {
+  if (!UMBRACO_API_URL) {
+    throw new Error("UMBRACO_API_URL is not configured");
+  }
+
+  if (!COMMERCE_API_KEY) {
+    throw new Error("UMBRACO_COMMERCE_API_KEY is not configured");
+  }
+
+  const url = new URL(
+    `/umbraco/commerce/storefront/api/v1/order/${encodeURIComponent(orderId)}`,
+    UMBRACO_API_URL
+  );
+
+  const response = await fetch(url.toString(), {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      "Api-Key": COMMERCE_API_KEY,
+      Store: STORE_ALIAS,
+    },
+    body: JSON.stringify({
+      productReference,
+      quantity: 1,
+    }),
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      `Failed to add product to cart: ${response.status} ${response.statusText}`
+    );
+  }
+}
