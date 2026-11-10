@@ -20,6 +20,7 @@ export function ProductGrid({ products }: ProductGridProps) {
         return (
           <ProductCard
             key={product.id}
+            productReference={product.id}
             name={product.name}
             sku={product.properties.sku}
             description={product.properties.description}

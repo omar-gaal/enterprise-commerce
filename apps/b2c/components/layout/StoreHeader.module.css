@@ -1,3 +1,4 @@
+
 .header {
   background-color: var(--ui-color-surface, #ffffff);
   border-bottom: 1px solid var(--ui-color-border, #e5e7eb);
@@ -21,6 +22,12 @@
   text-decoration: none;
 }
 
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
 .navLink {
   color: var(--ui-color-action-primary, #c2410c);
   font-size: 1rem;
@@ -30,6 +37,51 @@
 
 .navLink:hover {
   text-decoration: underline;
+}
+
+.cartLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.5rem;
+  height: 2.5rem;
+
+  color: var(--ui-color-text, #292524);
+  text-decoration: none;
+}
+
+.cartLink:hover {
+  color: var(--ui-color-action-primary, #c2410c);
+}
+
+.cartLink:focus-visible {
+  outline: 2px solid var(--ui-color-action-primary, #c2410c);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.cartBadge {
+  position: absolute;
+  top: -0.25rem;
+  right: -0.375rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.25rem;
+
+  border-radius: 999px;
+  background-color: #2563eb;
+  color: #ffffff;
+
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
 @media (max-width: 640px) {

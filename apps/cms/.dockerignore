@@ -1,0 +1,31 @@
+# .NET build artifacts
+**/bin/
+**/obj/
+
+# Editor and local files
+.vs/
+.vscode/
+.DS_Store
+
+# Local configuration
+appsettings.Development.json
+appsettings.Local.json
+.env
+.env.*
+
+# SQLite files
+**/*.sqlite.db*
+
+# Umbraco local data
+umbraco/Data/
+umbraco/Logs/
+umbraco/Temp/
+
+# Uploaded media will be migrated separately
+wwwroot/media/
+
+# Local certificates and private keys
+*.pfx
+*.p12
+*.pem
+*.key
