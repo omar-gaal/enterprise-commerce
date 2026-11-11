@@ -10,16 +10,26 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
 
   images: {
-    remotePatterns: allowLocalUmbracoImages
-      ? [
-          {
-            protocol: "http",
-            hostname: "localhost",
-            port: "22579",
-            pathname: "/media/**",
-          },
-        ]
-      : [],
+    remotePatterns: [
+      // Railway Umbraco CMS
+      {
+        protocol: "https",
+        hostname: "umbraco-cms-production.up.railway.app",
+        pathname: "/media/**",
+      },
+
+      // Local Umbraco CMS (development only)
+      ...(allowLocalUmbracoImages
+        ? [
+            {
+              protocol: "http" as const,
+              hostname: "localhost",
+              port: "22579",
+              pathname: "/media/**",
+            },
+          ]
+        : []),
+    ],
 
     dangerouslyAllowLocalIP: allowLocalUmbracoImages,
   },
