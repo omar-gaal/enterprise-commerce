@@ -7,3 +7,6 @@ export type { ProductCardProps } from "./ProductCard/ProductCard";
 
 export { ShoppingBagIcon } from "./icons/ShoppingBagIcon";
 export type { ShoppingBagIconProps } from "./icons/ShoppingBagIcon";
+
+export { QuantitySelector } from "./QuantitySelector/QuantitySelector";
+export type { QuantitySelectorProps } from "./QuantitySelector/QuantitySelector";

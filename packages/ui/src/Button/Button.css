@@ -22,3 +22,18 @@ color: var(
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+.ui-button:focus-visible {
+  outline: 2px solid var(--ui-color-action-primary, #2563eb);
+  outline-offset: 3px;
+}
+
+.ui-button--text {
+  --ui-button-bg: transparent;
+  --ui-button-text: var(--ui-color-action-primary, #2563eb);
+
+  min-height: 44px;
+  padding: 0.5rem 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
