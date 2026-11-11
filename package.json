@@ -8,6 +8,9 @@
     "lint": "turbo run lint"
   },
   "packageManager": "pnpm@10.24.0",
+"engines": {
+  "node": ">=26.0.0 <27"
+},
   "devDependencies": {
     "turbo": "^2.11.8"
   }
