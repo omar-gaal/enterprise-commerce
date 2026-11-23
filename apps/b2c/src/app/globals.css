@@ -11,6 +11,15 @@
   --ui-color-surface: #fff7ed;
   --ui-color-text: #292524;
   --ui-color-border: #fdba74;
+
+  /* Storefront semantic colors and quantity-control theme */
+  --ui-color-text-muted: #57534e;
+  --ui-color-text-error: #9f1239;
+  --ui-color-surface-raised: #ffffff;
+  --ui-color-surface-subtle: #fffaf5;
+  --ui-quantity-selector-bg: var(--ui-color-surface-raised);
+  --ui-quantity-selector-border: #a8a29e;
+  --ui-quantity-selector-hover-bg: #ffedd5;
 }
 
 * {

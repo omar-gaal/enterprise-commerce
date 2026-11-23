@@ -4,9 +4,8 @@ import { cookies } from "next/headers";
 import Link from "next/link";
 import { ShoppingBagIcon } from "@enterprise/ui";
 import { getCartQuantity } from "../../lib/commerce/client";
+import { CART_COOKIE_NAME } from "../../lib/commerce/cart-config";
 import styles from "./StoreHeader.module.css";
-
-const CART_COOKIE_NAME = "forma_cart_id";
 
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -47,7 +46,8 @@ async function CartIndicator() {
     return <CartLink />;
   }
 
-  const itemCount = await getCartQuantity(cartId);
+  // A Commerce outage must not take down navigation or the cart error boundary.
+  const itemCount = await getCartQuantity(cartId).catch(() => null);
 
   return <CartLink itemCount={itemCount} />;
 }

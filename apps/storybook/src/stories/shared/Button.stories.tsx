@@ -34,6 +34,21 @@ export const Submit: Story = {
   },
 };
 
+export const Text: Story = {
+  args: {
+    children: "Remove item",
+    variant: "text",
+  },
+};
+
+export const TextDisabled: Story = {
+  args: {
+    children: "Remove item",
+    variant: "text",
+    disabled: true,
+  },
+};
+
 
 export const CustomColors: Story = {
   args: {

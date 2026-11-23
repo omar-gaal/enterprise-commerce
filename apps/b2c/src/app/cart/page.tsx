@@ -1,60 +1,42 @@
-
 import { Suspense } from "react";
 import { cookies } from "next/headers";
-import { createCart } from "../../../lib/commerce/client";
+import Link from "next/link";
+import { getCart } from "../../../lib/commerce/client";
+import { CART_COOKIE_NAME } from "../../../lib/commerce/cart-config";
+import { UUID_REGEX } from "../../../lib/commerce/cart-schema";
+import { mapCart } from "../../../lib/commerce/cart-model";
+import { getProductImages } from "../../../lib/umbraco/client";
+import { CartView, EmptyCart } from "../../../components/cart/CartView";
+import styles from "../../../components/cart/Cart.module.css";
 
-const CART_COOKIE_NAME = "forma_cart_id";
-
-async function createCartAction() {
-  "use server";
-
-  const cookieStore = await cookies();
-
-  if (cookieStore.get(CART_COOKIE_NAME)?.value) {
-    return;
-  }
-
-  const cart = await createCart();
-
-  cookieStore.set(CART_COOKIE_NAME, cart.id, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: 60 * 60 * 24 * 30,
-  });
-}
+export const metadata = { title: "Your shopping cart | Forma Goods" };
 
 async function CartContent() {
-  const cookieStore = await cookies();
-  const cartId = cookieStore.get(CART_COOKIE_NAME)?.value;
-
-  if (cartId) {
-    return (
-      <div>
-        <p>Cart created successfully!</p>
-        <p>Cart ID: {cartId}</p>
-      </div>
-    );
-  }
-
-  return (
-    <div>
-      <p>Your shopping cart is empty.</p>
-
-      <form action={createCartAction}>
-        <button type="submit">Create cart</button>
-      </form>
-    </div>
-  );
+  const cartId = (await cookies()).get(CART_COOKIE_NAME)?.value;
+  if (!cartId || !UUID_REGEX.test(cartId)) return <EmptyCart />;
+  const cart = await getCart(cartId);
+  if (!cart || cart.isFinalized) return <EmptyCart />;
+  // Image availability must not prevent customers from managing their Commerce cart.
+  const images = cart.orderLines.length
+    ? await getProductImages().catch(() => new Map<string, string>())
+    : new Map<string, string>();
+  return <CartView cart={mapCart(cart, images)} />;
 }
 
 export default function CartPage() {
   return (
-    <main>
-      <h1>Your Shopping Cart</h1>
-
-      <Suspense fallback={<p>Loading your cart...</p>}>
+    <main className={styles.page}>
+      <Link href="/products" className={styles.backLink}>
+        ← Continue shopping
+      </Link>
+      <h1>Your shopping cart</h1>
+      <Suspense
+        fallback={
+          <p className={styles.loading} role="status">
+            Loading your cart…
+          </p>
+        }
+      >
         <CartContent />
       </Suspense>
     </main>
