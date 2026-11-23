@@ -7,6 +7,7 @@ import { getCartQuantity } from "../../lib/commerce/client";
 import { CART_COOKIE_NAME } from "../../lib/commerce/cart-config";
 import styles from "./StoreHeader.module.css";
 
+// Checks if a string matches the UUID format 
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
