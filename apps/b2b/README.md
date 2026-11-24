@@ -2,6 +2,26 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+Use `apps/b2b/.env.local` for local Umbraco settings:
+
+```dotenv
+UMBRACO_API_URL=https://your-umbraco-host
+UMBRACO_B2B_COMMERCE_STORE_ALIAS=your-b2b-store-alias
+UMBRACO_COMMERCE_API_KEY=your-storefront-api-key
+```
+
+The catalogue uses the Delivery API. Set `NEXT_PUBLIC_UMBRACO_MEDIA_URL` if
+product images are served from a different host. For a local CMS with a
+loopback media URL, set `ALLOW_LOCAL_UMBRACO_IMAGES=true` locally.
+
+When both storefronts use the shared Railway store, set
+`UMBRACO_B2B_COMMERCE_STORE_ALIAS=headlessCommerceStore` in the B2B
+environment file. Each app keeps its own environment file and basket cookie.
+The store must be able to resolve the product IDs returned by the Delivery API.
+If the B2B backend has a dedicated key, set `UMBRACO_B2B_COMMERCE_API_KEY`
+to override the shared backend key. Keep the Commerce API key server-side and
+out of version control.
+
 First, run the development server:
 
 ```bash
