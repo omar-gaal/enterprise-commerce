@@ -1,0 +1,52 @@
+.header {
+  background: var(--ui-color-action-primary);
+  color: var(--ui-color-on-action-primary);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+.inner,
+.nav,
+.basket {
+  display: flex;
+  align-items: center;
+}
+
+.inner {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  width: min(100%, 72rem);
+  margin-inline: auto;
+  padding: 0.875rem clamp(1rem, 4vw, 3rem);
+}
+
+.brand {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.nav {
+  gap: 1.25rem;
+}
+
+.basket {
+  gap: 0.5rem;
+}
+
+.basket svg {
+  display: block;
+}
+
+.count {
+  min-width: 1.5rem;
+  padding: 0.125rem 0.375rem;
+  border-radius: 1rem;
+  background: var(--ui-color-surface);
+  color: var(--ui-color-text);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.header a:hover {
+  text-decoration: underline;
+}
