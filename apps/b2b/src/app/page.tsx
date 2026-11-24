@@ -1,33 +1,22 @@
+import Link from "next/link";
+import { Suspense } from "react";
 import styles from "./page.module.css";
-import { ProductCard } from "../components/products/ProductCard";
-import { getProducts } from "../../lib/umbraco/client";
+import { ProductListing } from "../components/products/ProductListing";
 
-export default async function Home() {
-  const data = await getProducts();
-
+export default function Home() {
   return (
     <div className={styles.page}>
       <main className={styles.main}>
-        <h1>B2B Storefront</h1>
+        <header className={styles.intro}>
+          <h1>B2B Storefront</h1>
+          <Link href="/products" className={styles.catalogueLink}>
+            Browse the catalogue
+          </Link>
+        </header>
 
-        {data.items.length === 0 && <p>No products found.</p>}
-
-        {data.items.map((product) => {
-          const price = product.properties.price[0]?.value;
-
-          return (
-            <ProductCard
-              key={product.id}
-              name={product.name}
-              sku={product.properties.sku}
-              description={product.properties.description}
-              priceLabel={
-                price !== undefined ? `Price: ${price}` : "Price unavailable"
-              }
-              actionLabel="Add to Order"
-            />
-          );
-        })}
+        <Suspense fallback={<p role="status">Loading products…</p>}>
+          <ProductListing />
+        </Suspense>
       </main>
     </div>
   );
