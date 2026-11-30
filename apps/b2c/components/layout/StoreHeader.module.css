@@ -76,8 +76,8 @@
   padding: 0 0.25rem;
 
   border-radius: 999px;
-  background-color: #2563eb;
-  color: #ffffff;
+  background-color: var(--ui-color-action-primary);
+  color: var(--ui-color-on-action-primary);
 
   font-size: 0.7rem;
   font-weight: 700;
