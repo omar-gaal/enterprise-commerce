@@ -18,6 +18,12 @@ color: var(
   cursor: pointer;
 }
 
+a.ui-button {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+}
+
 .ui-button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
