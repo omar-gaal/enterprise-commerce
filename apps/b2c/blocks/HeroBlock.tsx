@@ -1,4 +1,4 @@
-
+import { ButtonLink } from "@enterprise/ui";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./HeroBlock.module.css";
@@ -25,25 +25,17 @@ export function HeroBlock({
       <div className={styles.content}>
         <h2 className={styles.heading}>{heading}</h2>
 
-        {description && (
-          <p className={styles.description}>
-            {description}
-          </p>
-        )}
+        {description && <p className={styles.description}>{description}</p>}
 
         {ctaText && ctaHref && (
-          <Link
+          <ButtonLink
+            as={Link}
             href={ctaHref}
             target={ctaTarget}
-            rel={
-              ctaTarget === "_blank"
-                ? "noopener noreferrer"
-                : undefined
-            }
             className={styles.cta}
           >
             {ctaText}
-          </Link>
+          </ButtonLink>
         )}
       </div>
 

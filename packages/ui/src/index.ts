@@ -1,6 +1,8 @@
 
 export { Button } from "./Button/Button";
 export type { ButtonProps } from "./Button/Button";
+export { ButtonLink } from "./Button/ButtonLink";
+export type { ButtonLinkProps } from "./Button/ButtonLink";
 
 export { ProductCard } from "./ProductCard/ProductCard";
 export type { ProductCardProps } from "./ProductCard/ProductCard";
