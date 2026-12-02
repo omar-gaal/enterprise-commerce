@@ -1,7 +1,14 @@
 
 export interface ProductPrice {
-  currencyId: string;
-  value: number;
+  currency?: { code: string } | null;
+  withoutTax?: number;
+  tax?: number;
+  withTax?: number;
+  formatted?: {
+    withoutTax?: string;
+    tax?: string;
+    withTax?: string;
+  } | null;
 }
 
 export interface ProductImage {
@@ -15,7 +22,7 @@ export interface ProductImage {
 
 export interface ProductProperties {
   sku: string;
-  price: ProductPrice[];
+  price?: ProductPrice | null;
   productImage: ProductImage[];
   description: string;
 }

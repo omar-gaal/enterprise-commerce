@@ -1,6 +1,7 @@
 
 import type { UmbracoProductResponse } from "../../types/product";
 import { getUmbracoMediaUrl } from "../../lib/umbraco/media";
+import { formatProductPrice } from "../../lib/umbraco/price";
 import { ProductCard } from "./ProductCard";
 import styles from "./ProductGrid.module.css";
 
@@ -25,7 +26,7 @@ export function ProductGrid({ products }: ProductGridProps) {
             sku={product.properties.sku}
             description={product.properties.description}
             priceLabel={
-              product.properties.price?.[0]?.value?.toString() ??
+              formatProductPrice(product.properties.price) ??
               "Price coming soon"
             }
             imageUrl={imageUrl}

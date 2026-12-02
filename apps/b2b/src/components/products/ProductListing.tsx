@@ -1,5 +1,6 @@
 import { getProducts } from "../../../lib/umbraco/client";
 import { getProductImageUrl } from "../../../lib/umbraco/media";
+import { formatProductPrice } from "../../../lib/umbraco/price";
 import { basketIsConfigured } from "../../../lib/commerce/basket";
 import { ProductCard } from "./ProductCard";
 import styles from "./ProductListing.module.css";
@@ -16,7 +17,7 @@ export async function ProductListing() {
       {!basketIsConfigured && <p>Online ordering is currently unavailable.</p>}
       <div className={styles.grid}>
         {items.map(({ id, name, properties }) => {
-          const price = properties.price?.[0]?.value;
+          const price = formatProductPrice(properties.price);
 
           return (
             <ProductCard
