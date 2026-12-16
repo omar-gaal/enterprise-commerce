@@ -2,8 +2,7 @@
 .image,
 .imagePlaceholder {
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
+  height: 10rem;
   border-radius: 8px;
 }
 
@@ -20,7 +19,13 @@
   font-size: 0.875rem;
 }
 
+.sku {
+  font-weight: 600;
+  color: #334155;
+}
+
 .order {
+  order: 3;
   display: grid;
   gap: 0.5rem;
   margin-top: auto;

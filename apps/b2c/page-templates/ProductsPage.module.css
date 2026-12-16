@@ -10,15 +10,29 @@
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 64px 24px;
+  padding: 32px 24px;
 }
 
 .title {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
+}
+
+.main :global(.ui-product-card) {
+  padding: 18px;
+  gap: 12px;
+}
+
+.main :global(.ui-product-card) img {
+  max-height: 300px;
+  background: var(--ui-color-surface-raised);
+}
+
+.main :global(.ui-product-card) form {
+  margin-top: auto;
 }
 
 @media (max-width: 600px) {
   .main {
-    padding: 32px 16px;
+    padding: 24px 16px;
   }
 }

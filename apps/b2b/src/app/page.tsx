@@ -8,7 +8,7 @@ export default function Home() {
     <div className={styles.page}>
       <main className={styles.main}>
         <header className={styles.intro}>
-          <h1>B2B Storefront</h1>
+          <h1>Order products</h1>
           <Link href="/products" className={styles.catalogueLink}>
             Browse the catalogue
           </Link>

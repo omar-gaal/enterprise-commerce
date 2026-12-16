@@ -41,7 +41,7 @@ export function ProductCard({
         <div className={styles.imagePlaceholder}>Image unavailable</div>
       )}
     >
-      <p>SKU: {sku}</p>
+      <p className={styles.sku}>SKU: {sku}</p>
 
       <AddToBasket productReference={productReference} name={name} disabled={!canOrder} />
     </SharedProductCard>

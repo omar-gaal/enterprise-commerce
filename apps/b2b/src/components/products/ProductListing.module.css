@@ -3,3 +3,19 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: 1rem;
 }
+
+.grid > :global(.ui-product-card) {
+  padding: 18px;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+
+/* Keep the title and SKU together, then show price before the description. */
+.grid :global(.ui-product-card__price) {
+  order: 1;
+}
+
+.grid :global(.ui-product-card__description) {
+  order: 2;
+  color: #475569;
+}

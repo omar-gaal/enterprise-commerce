@@ -3,13 +3,15 @@ import { getProducts } from "../lib/umbraco/client";
 import { ProductGrid } from "../components/products/ProductGrid";
 
 type ProductListingBlockProps = {
-  heading: string;
+  heading?: string;
 };
 
 export async function ProductListingBlock({
   heading,
 }: ProductListingBlockProps) {
   const data = await getProducts();
+
+  if (!heading) return <ProductGrid products={data.items} />;
 
   return (
     <section>

@@ -6,5 +6,8 @@
     minmax(min(100%, 280px), 1fr)
   );
   gap: 24px;
+}
+
+h2 + .productGrid {
   margin-top: 32px;
 }
