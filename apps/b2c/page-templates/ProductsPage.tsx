@@ -13,7 +13,7 @@ export function ProductsPage({ page }: ProductsPageProps) {
       <main className={styles.main}>
         <h1 className={styles.title}>{page.name}</h1>
 
-        <ProductListingBlock heading="All products" />
+        <ProductListingBlock />
       </main>
     </div>
   );
