@@ -76,3 +76,41 @@ python3 -B .ai/sandbox/test_snapshot.py
 node --test .ai/sandbox/fixture.test.mjs tests/product-price.test.mjs
 bash -n .ai/sandbox/dev.sh
 ```
+
+## Umbraco 17 i samme VM
+
+Fra projektroden på Mac bruger du den samme lab-mappe som ved create.
+VM'en skal være den lokale Debian 13 ARM64-variant. Første kommando
+installerer SDK 10.0.405 og ICU i VM'en, gendanner NuGet-pakker og bygger
+projektet. De tre ekstra netværksregler fjernes ved normal afslutning og
+ved fejl. Kontrollér reglerne manuelt efter en afbrudt installation.
+
+```sh
+bash .ai/sandbox/install-cms.sh "$lab"
+bash .ai/sandbox/start-cms.sh "$lab"
+```
+
+Efter VM-stop er start alene normalt tilstrækkeligt. Brug ikke start igen
+mens CMS'et kører. Backoffice ligger på http://127.0.0.1:3380/umbraco/
+og indhold på http://127.0.0.1:3380/umbraco/delivery/api/v2/content.
+Første opstart opretter en tom SQLite-database og brugeren
+`admin@forma.example`. Hent engangsgenereret password i din egen Terminal:
+
+```sh
+name=$(basename "$lab" | tr '_' '-' | sed 's/-*$//')
+sbx exec "$name" cat /home/agent/.local/state/forma-cms/password
+```
+
+Brug kun denne adgang til lokal test. Processer under samme bruger i
+VM'en kan læse filen. Del aldrig adgangskoden eller et billede af den.
+Database, startlog og loginfil ligger i VM'ens private tilstandsmappe,
+uden for Git. Ved sletning af VM'en går de tabt. Stop bevarer dem.
+Tag en konsistent SQLite-backup og en separat mediekopi, før du sletter
+VM'en eller ændrer et miljø med værdifuldt indhold.
+
+Ingen data synkroniseres med Railway. Storefront API er slået fra i denne
+proces. Butikkerne bruger fortsat demo-API'et på port 22579, indtil
+CMS'et har egne sidetyper, blokke og publiceret testindhold.
+Brug kun fiktive data. NuGet rapporterede bl.a. GHSA-wr57-hqmp-fgvh
+for projektets Umbraco 17.4.2. Behold loopback og gennemgå afhængighederne
+før brug uden for dette testmiljø.
