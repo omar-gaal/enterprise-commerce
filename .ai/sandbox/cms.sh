@@ -15,7 +15,19 @@ flock -n 9 || { echo "CMS already running"; exit 1; }
 export DOTNET_ROOT="$HOME/.local/forma/dotnet"
 export LD_LIBRARY_PATH="$HOME/.local/forma/icu/usr/lib/aarch64-linux-gnu"
 export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
-export ASPNETCORE_ENVIRONMENT=Development ASPNETCORE_URLS=http://0.0.0.0:8080
+cert="$state/loopback.crt"
+key="$state/loopback.key"
+if [[ ! -e "$cert" && ! -e "$key" ]]; then
+  openssl req -x509 -newkey rsa:2048 -nodes -days 90 -sha256 \
+    -subj '/CN=Forma Goods sandbox' -addext 'subjectAltName=IP:127.0.0.1' \
+    -addext 'basicConstraints=critical,CA:FALSE' -addext 'extendedKeyUsage=serverAuth' \
+    -keyout "$key" -out "$cert" 2>"$state/openssl.log"
+fi
+if [[ -f "$state/firefox.pem" ]]; then cert="$state/firefox.pem"; fi
+openssl x509 -in "$cert" -checkend 0 -noout
+export ASPNETCORE_ENVIRONMENT=Development ASPNETCORE_URLS=https://0.0.0.0:8080
+export ASPNETCORE_Kestrel__Certificates__Default__Path="$cert"
+export ASPNETCORE_Kestrel__Certificates__Default__KeyPath="$key"
 export ConnectionStrings__umbracoDbDSN="Data Source=$state/forma.sqlite.db;Foreign Keys=True"
 export ConnectionStrings__umbracoDbDSN_ProviderName=Microsoft.Data.Sqlite
 export Umbraco__CMS__DeliveryApi__Enabled=true Umbraco__CMS__DeliveryApi__PublicAccess=true
@@ -38,7 +50,7 @@ pid=$!
 echo "$pid" > "$state/pid"
 for i in {1..90}; do
   kill -0 "$pid" 2>/dev/null || break
-  if curl -fsS --max-time 3 http://127.0.0.1:8080/umbraco/delivery/api/v2/content 2>/dev/null |
+  if curl -fsS --cacert "$cert" --max-time 3 https://127.0.0.1:8080/umbraco/delivery/api/v2/content 2>/dev/null |
       python3 -c 'import json,sys; data=json.load(sys.stdin); assert isinstance(data["items"],list); print("Published documents:", data["total"])' 2>/dev/null; then
     test -s "$state/forma.sqlite.db"
     exit 0

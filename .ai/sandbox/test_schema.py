@@ -1,0 +1,58 @@
+"""Check the four-file uSync baseline without CMS access or credentials."""
+import json
+from pathlib import Path
+import unittest
+from uuid import UUID
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).parent / "schema" / "uSync" / "v17"
+
+
+class PageSchema(unittest.TestCase):
+    def setUp(self):
+        files = sorted(ROOT.rglob("*.config"))
+        self.assertEqual(len(files), 4)
+        self.types = {}
+        for file in files:
+            node = ET.parse(file).getroot()
+            self.assertIn(node.tag, ("ContentType", "DataType"))
+            self.types[node.attrib["Alias"]] = node
+        self.assertEqual(set(self.types), {"homePage", "heroBlock", "productListingBlock", "Page Blocks"})
+
+    def test_block_list(self):
+        page = self.types["homePage"]
+        self.assertEqual(page.findtext("Info/AllowAtRoot").lower(), "true")
+        self.assertEqual(page.findtext("Info/IsElement"), "false")
+        prop, = page.findall("GenericProperties/GenericProperty")
+        self.assertEqual(prop.findtext("Alias"), "pageBlocks")
+        editor = self.types["Page Blocks"]
+        self.assertEqual(editor.tag, "DataType")
+        self.assertEqual(prop.findtext("Definition"), editor.attrib["Key"])
+        self.assertEqual(editor.findtext("Info/EditorAlias"), "Umbraco.BlockList")
+        blocks = json.loads(editor.findtext("Config"))["blocks"]
+        self.assertCountEqual([b["contentElementTypeKey"] for b in blocks],
+                              [self.types[a].attrib["Key"] for a in ("heroBlock", "productListingBlock")])
+
+    def test_fields(self):
+        for alias, expected in {
+            "heroBlock": [("heading", "TextBox", "true"), ("description", "TextArea", "false"),
+                          ("heroImage", "MediaPicker3", "true"), ("ctaText", "TextBox", "false"),
+                          ("ctaLink", "MultiUrlPicker", "false")],
+            "productListingBlock": [("heading", "TextBox", "false")],
+        }.items():
+            node = self.types[alias]
+            self.assertEqual(node.findtext("Info/IsElement"), "true")
+            fields = sorted(node.findall("GenericProperties/GenericProperty"),
+                            key=lambda p: int(p.findtext("SortOrder")))
+            self.assertEqual([(p.findtext("Alias"), p.findtext("Type"), p.findtext("Mandatory"))
+                              for p in fields], [(a, "Umbraco." + t, m) for a, t, m in expected])
+
+    def test_unique_keys(self):
+        keys = [UUID(t.attrib["Key"]) for t in self.types.values()]
+        keys.extend(UUID(p.findtext("Key")) for t in self.types.values()
+                    for p in t.findall("GenericProperties/GenericProperty"))
+        self.assertEqual(len(keys), len(set(keys)))
+
+
+if __name__ == "__main__":
+    unittest.main()

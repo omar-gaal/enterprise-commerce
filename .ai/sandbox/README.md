@@ -91,8 +91,8 @@ bash .ai/sandbox/start-cms.sh "$lab"
 ```
 
 Efter VM-stop er start alene normalt tilstrækkeligt. Brug ikke start igen
-mens CMS'et kører. Backoffice ligger på http://127.0.0.1:3380/umbraco/
-og indhold på http://127.0.0.1:3380/umbraco/delivery/api/v2/content.
+mens CMS'et kører. Backoffice ligger på https://127.0.0.1:3380/umbraco/
+og indhold på https://127.0.0.1:3380/umbraco/delivery/api/v2/content.
 Første opstart opretter en tom SQLite-database og brugeren
 `admin@forma.example`. Hent engangsgenereret password i din egen Terminal:
 
@@ -114,3 +114,99 @@ CMS'et har egne sidetyper, blokke og publiceret testindhold.
 Brug kun fiktive data. NuGet rapporterede bl.a. GHSA-wr57-hqmp-fgvh
 for projektets Umbraco 17.4.2. Behold loopback og gennemgå afhængighederne
 før brug uden for dette testmiljø.
+
+### Lokal HTTPS
+
+Brug HTTPS fra første besøg, også på login-siden. VM'en opretter et
+selvsigneret servercertifikat til 127.0.0.1 i 90 dage. Den private nøgle
+bliver i VM'en. start-cms.sh kopierer det offentlige certifikat til
+`$lab/loopback.crt` og bruger det til at kontrollere HTTPS.
+Browserens certifikatlager er separat. Hvis den viser en advarsel,
+så stop før login. En ny VM eller et nyt certifikat kræver ny kontrol.
+
+### Separat Firefox-profil på Mac
+
+Genåbn eksisterende profil fra projektroden efter lukning af Firefox-vinduet.
+Erstat navnet med din VM's navn fra `sbx ls`.
+
+```sh
+bash .ai/sandbox/firefox.sh forma-mlrb2fqc
+```
+
+På en **ny** VM skal du først starte CMS'et med HTTPS én gang. Installér
+Mozilla NSS og OpenSSL 3 via Homebrew, hvis de mangler. Kør derefter
+`bash .ai/sandbox/firefox-setup.sh "$lab"` én gang fra projektroden.
+Genstart VM'en med `python3 -B .ai/sandbox/forma.py stop "$lab"` og
+`bash .ai/sandbox/start-cms.sh "$lab"`, når igangværende arbejde er gemt.
+Start også butikkerne igen, hvis du bruger dem.
+
+Profilen oprettes i brugerens Firefox-mappe og åbnes med -profile.
+Kun den profil får tillid til den nye udsteder. Signeringsnøglen slettes
+efter brug. Gem lab-mappen med issuer.pem, så opstartstjekket kan validere
+certifikatet. Brug kun profilen til lokal udvikling. Certifikatet gælder
+i 90 dage. Ved udløb skal der oprettes et nyt certifikat og en ny profil.
+
+## Læs CMS-strukturen med Umbraco CLI
+
+Kør fra projektroden med den absolutte lab-sti. Kommandoerne verificerer
+sandboxen før hvert kald. API'et kaldes i VM'en på https://127.0.0.1:8080
+med certifikatet fra Firefox-opsætningen. Der er ingen Railway-forbindelse.
+
+```sh
+lab=/private/tmp/forma-mlrb2fqc
+bash .ai/sandbox/umbraco.sh "$lab" tools
+bash .ai/sandbox/umbraco.sh "$lab" documents
+bash .ai/sandbox/umbraco.sh "$lab" datatypes
+```
+
+På en ny VM installerer `bash .ai/sandbox/umbraco.sh "$lab" install`
+@umbraco-cms/mcp-dev 17.8.2 i VM-brugerens tilstandsmappe. API-brugeren
+skal oprettes separat i Umbraco efter backup og godkendelse. Brug kun
+gruppen Forma Schema Sandbox med Settings og uden indholds- eller
+medierod. Klient-id er `umbraco-back-office-forma-schema`. Gem den lokale
+hemmelighed som `~/.local/state/forma-cms/cli-secret` med rettighed 600
+i VM'en. Kopiér den aldrig til værten eller Git.
+
+Kun de to listekald er tilladt i scriptet. Settings kan give flere
+rettigheder direkte i Management API'et. Andre processer under samme
+VM-bruger kan læse filen. Fjern klienten i Users, når den ikke skal bruges.
+
+### Sammenligningsgrundlag
+
+Den lokale udviklingsdatabase fra november 2026 indeholder heroBlock,
+productListingBlock, homePage, productComposition, product og products.
+Den er et referencepunkt, ikke et verificeret skema fra Railway.
+Sammenlign nøgler, editorindstillinger og relationer før import.
+Start med heroBlock og productListingBlock, derefter Page Blocks og
+homePage. Hold Commerce-typerne uden for den første test. Listekald
+kan ikke alene verificere alle underliggende indstillinger.
+
+### Afprøvet uSync-eksport til forsiden
+
+`schema/uSync/v17` indeholder kun tre Content Types og én Data Type.
+Home Page har feltet pageBlocks med datatypen Page Blocks. Block List
+tillader Hero Block og Product Listing Block. Heroens heading og
+heroImage er obligatoriske. Home Page har ingen tilladte undersider
+i dette udsnit, da Products og Commerce er udeladt.
+
+Filerne ligger uden for apps/cms og kopieres ikke med til nye VM'er af
+prepare. Der er ingen automatisk import eller forbindelse til Railway.
+Den aktive sandbox fik de fire typer via Management API efter en
+SQLite-backup. CLI-scriptet er fortsat begrænset til læsning.
+
+Genskab prøven i en separat, tom testkopi med Umbraco 17.4.2:
+
+1. Kontrollér filerne med `python3 -B .ai/sandbox/test_schema.py`.
+2. Brug uSync 17.4.2 i testkopien alene. Kontrollér at Textstring,
+   Textarea, Image Media Picker og Multi URL Picker har de samme nøgler
+   som Definition-felterne i XML. Tag backup af målbasen.
+3. Kopiér kun de fire filer til testkopiens tomme uSync/v17-mappe.
+   Brug uSync-indstillingen ImportAtStartup=Settings ved den enkelte
+   teststart. Slå den fra igen efter importen og hold eksport adskilt.
+4. Kontrollér elementflag, egenskaber, rækkefølge og blokreferencer
+   i Management API. Kontrollér at Delivery API stadig har nul dokumenter.
+   Der skal oprettes separat testindhold før en frontend kan vise siden.
+
+Undgå at importere det fulde eksportkatalog. Det indeholder også
+standardtyper. En eksisterende installation med andre relationer eller
+undersider kræver en særskilt sammenligning før en eventuel import.

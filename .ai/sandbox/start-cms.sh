@@ -9,7 +9,21 @@ if ! sbx port ls "$name" | grep -Eq '^127\.0\.0\.1 +3380 +8080 +tcp4'; then
   sbx port publish "$name" 127.0.0.1:3380:8080
 fi
 sbx exec -i "$name" bash -s < cms.sh
-curl -fsS --max-time 10 http://127.0.0.1:3380/umbraco/delivery/api/v2/content |
+cert="$lab/loopback.crt"
+if [[ -f "$lab/issuer.pem" ]]; then
+  cert="$lab/issuer.pem"
+else
+  sbx exec "$name" cat /home/agent/.local/state/forma-cms/loopback.crt > "$cert"
+fi
+base=https://127.0.0.1:3380
+curl -fsS --cacert "$cert" --max-time 10 "$base/umbraco/delivery/api/v2/content" |
   python3 -c 'import json,sys; print("Delivery API OK:",json.load(sys.stdin)["total"])'
-curl -fsSL --max-time 15 http://127.0.0.1:3380/umbraco/ -o /dev/null
-echo 'Backoffice: http://127.0.0.1:3380/umbraco/'
+curl -fsSL --cacert "$cert" --max-time 15 "$base/umbraco/" -o /dev/null
+# Check the actual anonymous OpenIddict challenge, not just the app shell.
+challenge=$(openssl rand -base64 32 | tr '+/' '-_' | tr -d '=\n')
+curl -fsS --cacert "$cert" --max-time 15 -G -o /dev/null -w 'Authorization HTTP %{http_code}\n' \
+  "$base/umbraco/management/api/v1/security/back-office/authorize" \
+  --data-urlencode client_id=umbraco-back-office --data-urlencode response_type=code \
+  --data-urlencode "redirect_uri=$base/umbraco/oauth_complete" --data-urlencode scope=offline_access \
+  --data-urlencode code_challenge_method=S256 --data-urlencode "code_challenge=$challenge"
+echo "Backoffice: $base/umbraco/"
