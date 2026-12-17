@@ -11,7 +11,7 @@ ROOT = Path(__file__).parent / "schema" / "uSync" / "v17"
 class PageSchema(unittest.TestCase):
     def setUp(self):
         files = sorted(ROOT.rglob("*.config"))
-        self.assertEqual(len(files), 14)
+        self.assertEqual(len(files), 17)
         self.types = {}
         for file in files:
             node = ET.parse(file).getroot()
@@ -21,7 +21,7 @@ class PageSchema(unittest.TestCase):
             "homePage", "heroBlock", "productListingBlock", "Page Blocks",
             "benefitsBlock", "faqBlock", "imageTextBlock", "ctaBlock",
             "faqItem", "benefitItem", "Benefit Items", "FAQ Items",
-            "Benefit Icons", "Image Position",
+            "Benefit Icons", "Image Position", "colourShade", "colourStudioBlock", "Colour Shades",
         })
 
     def test_block_list(self):
@@ -36,10 +36,11 @@ class PageSchema(unittest.TestCase):
         self.assertEqual(editor.findtext("Info/EditorAlias"), "Umbraco.BlockList")
         blocks = json.loads(editor.findtext("Config"))["blocks"]
         self.assertCountEqual([b["contentElementTypeKey"] for b in blocks],
-                              [self.types[a].attrib["Key"] for a in ("heroBlock", "productListingBlock", "benefitsBlock", "faqBlock", "imageTextBlock", "ctaBlock")])
+                              [self.types[a].attrib["Key"] for a in ("heroBlock", "productListingBlock", "benefitsBlock", "faqBlock", "imageTextBlock", "ctaBlock", "colourStudioBlock")])
 
     def test_nested_blocks(self):
         for parent, field, editor, child, limit in [
+            ("colourStudioBlock", "shades", "Colour Shades", "colourShade", 12),
             ("benefitsBlock", "benefits", "Benefit Items", "benefitItem", 4),
             ("faqBlock", "questions", "FAQ Items", "faqItem", 12),
         ]:
@@ -53,6 +54,10 @@ class PageSchema(unittest.TestCase):
 
     def test_fields(self):
         for alias, expected in {
+            "colourShade": [("heading", "TextBox", "true"), ("hexCode", "TextBox", "true"),
+                            ("description", "TextArea", "true")],
+            "colourStudioBlock": [("eyebrow", "TextBox", "true"), ("heading", "TextBox", "true"),
+                                  ("shades", "BlockList", "true"), ("description", "TextArea", "true")],
             "heroBlock": [("heading", "TextBox", "true"), ("description", "TextArea", "false"),
                           ("heroImage", "MediaPicker3", "true"), ("ctaText", "TextBox", "false"),
                           ("ctaLink", "MultiUrlPicker", "false")],
@@ -64,6 +69,10 @@ class PageSchema(unittest.TestCase):
                             key=lambda p: int(p.findtext("SortOrder")))
             self.assertEqual([(p.findtext("Alias"), p.findtext("Type"), p.findtext("Mandatory"))
                               for p in fields], [(a, "Umbraco." + t, m) for a, t, m in expected])
+
+    def test_colour_code(self):
+        field = self.types["colourShade"].find("GenericProperties/GenericProperty[Alias='hexCode']")
+        self.assertEqual(field.findtext("Validation"), "^#[0-9A-Fa-f]{6}$")
 
     def test_unique_keys(self):
         keys = [UUID(t.attrib["Key"]) for t in self.types.values()]
