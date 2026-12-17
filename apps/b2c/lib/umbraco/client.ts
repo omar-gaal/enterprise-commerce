@@ -39,7 +39,7 @@ export async function getPageByPath(path: string): Promise<UmbracoPage | null> {
 
   const url = new URL(
     `/umbraco/delivery/api/v2/content/item${normalizedPath}`,
-    UMBRACO_API_URL,
+    normalizedPath === "/home/" ? process.env.UMBRACO_PAGE_API_URL || UMBRACO_API_URL : UMBRACO_API_URL,
   );
 
   const response = await fetch(url.toString(), {

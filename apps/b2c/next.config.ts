@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
         pathname: "/media/**",
       },
 
+      ...(allowLocalUmbracoImages && process.env.UMBRACO_PAGE_API_URL === "https://127.0.0.1:8080"
+        ? [{ protocol: "https" as const, hostname: "127.0.0.1", port: "8080", pathname: "/media/**" }]
+        : []),
+
       // Local Umbraco CMS (development only)
       ...(allowLocalUmbracoImages
         ? [
