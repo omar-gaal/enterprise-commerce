@@ -97,3 +97,14 @@
     font-size: 1.25rem;
   }
 }
+
+@media (max-width: 560px) {
+  .container { gap: 0; }
+  .nav { width: 100%; gap: .5rem; justify-content: space-between; }
+  .navLink { font-size: .9rem; }
+}
+
+/* A removed or unpublished studio should not leave a dead link on Home. */
+body:has(main #project-guide):not(:has(main #colours)) .navLink[href="/#colours"] {
+  display: none;
+}

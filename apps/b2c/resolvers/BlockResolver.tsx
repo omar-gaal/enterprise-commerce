@@ -5,6 +5,7 @@ import type {
   UmbracoBlockContent,
 } from "../types/cms";
 
+import { ColourStudioBlockAdapter } from "../blocks/ColourStudioBlockAdapter";
 import { HeroBlockAdapter } from "../blocks/HeroBlockAdapter";
 import { ProductListingBlockAdapter } from "../blocks/ProductListingBlockAdapter";
 
@@ -20,6 +21,7 @@ const blockRegistry: Record<
   string,
   ComponentType<BlockAdapterProps>
 > = {
+  colourStudioBlock: ColourStudioBlockAdapter,
   heroBlock: HeroBlockAdapter,
   productListingBlock: ProductListingBlockAdapter,
 };

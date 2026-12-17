@@ -62,6 +62,8 @@ export function StoreHeader() {
         </Link>
 
         <nav aria-label="Primary navigation" className={styles.nav}>
+          <Link href="/#colours" className={styles.navLink}>Colours</Link>
+          <Link href="/#project-guide" className={styles.navLink}>Project guide</Link>
           <Link href="/products" className={styles.navLink}>
             Products
           </Link>
