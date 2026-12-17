@@ -1,16 +1,31 @@
 // Synthetic, read-only subset of the Delivery API. No upstream proxy.
+import { existsSync } from "node:fs";
 import { createServer } from "node:http";
 import { pathToFileURL } from "node:url";
 
 const root = "/umbraco/delivery/api/v2/content";
 const id = n => "00000000-0000-4000-8000-" + String(n).padStart(12, "0");
-const products = ["Primer", "Floor paint", "Wall paint"].map((label, i) => ({
-  id: id(i + 1), contentType: "product", name: "Demo " + label,
-  route: {path: "/products/demo-" + i + "/"},
-  properties: {sku: "TEST-00" + (i + 1), productImage: [],
-    description: "Synthetic catalogue item. Ordering disabled.",
-    price: {currency: {code: "DKK"}, withTax: 100 + i * 25}}
-}));
+const catalogue = [
+  ["Wood protection", "wood.jpg"],
+  ["Floor paint", "floor.jpg"],
+  ["Colour sample", "sample.webp"],
+];
+
+function demoProducts(hasImage) {
+  return catalogue.map(([label, file], i) => ({
+    id: id(i + 1), contentType: "product", name: "Demo " + label,
+    route: {path: "/products/demo-" + i + "/"},
+    properties: {sku: "TEST-00" + (i + 1), productImage: hasImage(file) ? [{url: "/media/forma-demo/" + file}] : [],
+      description: "Synthetic catalogue item. Ordering disabled.",
+      price: {currency: {code: "DKK"}, withTax: 100 + i * 25}}
+  }));
+}
+
+function hasLocalImage(file) {
+  return process.env.NEXT_PUBLIC_UMBRACO_MEDIA_URL === "https://127.0.0.1:8080" &&
+    existsSync(new URL("./apps/cms/wwwroot/media/forma-demo/" + file, import.meta.url));
+}
+
 const block = (n, contentType, properties) => ({
   content: {id: id(n), contentType, properties}, settings: null
 });
@@ -21,7 +36,8 @@ const home = {id: id(10), name: "Sandbox", contentType: "homePage", route: {path
     block(12, "productListingBlock", {heading: "Demo products"})
   ]}}};
 
-export function fixture() {
+export function fixture(hasImage = hasLocalImage) {
+  const products = demoProducts(hasImage);
   return createServer((req, res) => {
     res.setHeader("Content-Type", "application/json");
     if (req.method !== "GET") return res.writeHead(405, {Allow:"GET"}).end("{}");

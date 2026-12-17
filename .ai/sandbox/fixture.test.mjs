@@ -16,3 +16,14 @@ test("Synthetic Delivery API serves the storefronts and rejects writes", async t
   assert.equal((await fetch(base, {method: "POST"})).status, 405);
   assert.equal((await fetch(base + "/unknown")).status, 404);
 });
+
+test("Only installed demo photos are linked to products", async t => {
+  const server = fixture(file => file !== "floor.jpg").listen(0, "127.0.0.1");
+  t.after(() => server.close());
+  await once(server, "listening");
+  const url = "http://127.0.0.1:" + server.address().port + "/umbraco/delivery/api/v2/content";
+  const { items } = await (await fetch(url)).json();
+  assert.deepEqual(items.map(i => i.properties.productImage), [
+    [{ url: "/media/forma-demo/wood.jpg" }], [], [{ url: "/media/forma-demo/sample.webp" }],
+  ]);
+});
