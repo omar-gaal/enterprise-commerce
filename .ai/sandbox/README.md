@@ -181,17 +181,28 @@ Start med heroBlock og productListingBlock, derefter Page Blocks og
 homePage. Hold Commerce-typerne uden for den første test. Listekald
 kan ikke alene verificere alle underliggende indstillinger.
 
-### Afprøvet uSync-eksport til forsiden
+### Lokale forsider
 
-`schema/uSync/v17` indeholder kun tre Content Types og én Data Type.
+Når VM'ens firefox.pem findes, kræver dev.sh en kørende lokal CMS og
+publicerede sider på /b2b/ og /home/. De to forsider bruger Delivery API
+på https://127.0.0.1:8080 inde i VM'en. Kataloget og produktsiderne
+bruger fortsat de tre syntetiske produkter. Kør `FORMA_FIXTURES_ONLY=1 bash dev.sh`
+i VM'en for kun at bruge testdata. Uden certifikat er det standard.
+B2B viser den oprindelige forside uden UMBRACO_B2B_HOME_PATH.
+Skemaet inkluderer hverken sider, billeder eller brugere.
+
+### uSync-eksport til forsiden
+
+`schema/uSync/v17` indeholder ni Content Types og fem Data Types.
 Home Page har feltet pageBlocks med datatypen Page Blocks. Block List
-tillader Hero Block og Product Listing Block. Heroens heading og
+tillader Hero, Benefits, Product Listing, Image Text, FAQ og CTA.
+Benefits har 1–4 elementer og FAQ har 1–12 spørgsmål. Heroens heading og
 heroImage er obligatoriske. Home Page har ingen tilladte undersider
 i dette udsnit, da Products og Commerce er udeladt.
 
 Filerne ligger uden for apps/cms og kopieres ikke med til nye VM'er af
 prepare. Der er ingen automatisk import eller forbindelse til Railway.
-Den aktive sandbox fik de fire typer via Management API efter en
+Den aktive sandbox fik typerne via Management API efter en
 SQLite-backup. CLI-scriptet er fortsat begrænset til læsning.
 
 Genskab prøven i en separat, tom testkopi med Umbraco 17.4.2:
@@ -200,7 +211,7 @@ Genskab prøven i en separat, tom testkopi med Umbraco 17.4.2:
 2. Brug uSync 17.4.2 i testkopien alene. Kontrollér at Textstring,
    Textarea, Image Media Picker og Multi URL Picker har de samme nøgler
    som Definition-felterne i XML. Tag backup af målbasen.
-3. Kopiér kun de fire filer til testkopiens tomme uSync/v17-mappe.
+3. Kopiér kun de 14 filer til testkopiens tomme uSync/v17-mappe.
    Brug uSync-indstillingen ImportAtStartup=Settings ved den enkelte
    teststart. Slå den fra igen efter importen og hold eksport adskilt.
 4. Kontrollér elementflag, egenskaber, rækkefølge og blokreferencer
