@@ -9,10 +9,9 @@ function BasketLink({ count }: { count?: number }) {
 
   return (
     <Link href="/cart" className={styles.basket} aria-label={label}>
-      <span aria-hidden="true"><ShoppingBagIcon /></span>
-      Basket
+      <ShoppingBagIcon />
       {count !== undefined && (
-        <span className={styles.count} aria-hidden="true">{count}</span>
+        <span className={styles.count} aria-hidden="true">{count > 99 ? "99+" : count}</span>
       )}
     </Link>
   );
