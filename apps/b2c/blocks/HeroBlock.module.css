@@ -1,59 +1,32 @@
-
 .hero {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr 1.1fr;
   align-items: center;
-  gap: 48px;
-  padding: 40px 0 64px;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: #f4dfcd;
 }
 
 .content {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 20px;
+  gap: 1.25rem;
+  padding: clamp(1.6rem, 4vw, 3.75rem);
 }
 
+.hero:not(:has(.imageWrapper)) { grid-template-columns: 1fr; }
 .heading {
-  margin: 0;
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.04em;
+  font: 500 clamp(2.75rem, 5.3vw, 4.65rem)/1.02 Georgia, serif;
+  letter-spacing: -.045em;
+  text-wrap: balance;
 }
 
-.description {
-  margin: 0;
-  max-width: 55ch;
-  font-size: 1.125rem;
-  line-height: 1.7;
-  white-space: pre-line;
-}
-
-.cta {
-  margin-top: 12px;
-}
-
-.imageWrapper {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-radius: 16px;
-}
-
-.image {
-  object-fit: cover;
-}
-
+.description { max-width: 38ch; font-size: 1.1rem; line-height: 1.6; white-space: pre-line; }
+.content .cta { border-radius: 2rem; padding: .9rem 1.5rem; }
+.imageWrapper { position: relative; align-self: stretch; min-height: 20rem; }
+.image { object-fit: cover; object-position: 35% center; }
 @media (max-width: 800px) {
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    padding: 24px 0 48px;
-  }
-
-  .description {
-    font-size: 1rem;
-  }
+  .hero { grid-template-columns: 1fr; }
+  .imageWrapper { min-height: 0; aspect-ratio: 16 / 9; }
 }

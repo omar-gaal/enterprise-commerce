@@ -1,37 +1,7 @@
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-
-  max-width: 360px;
-  padding: 20px;
-
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  color: #6b7280;
-}
-
 .image {
   width: 100%;
-  height: auto;
+  height: 12rem;
+  background: white;
   object-fit: contain;
   border-radius: 8px;
 }
-
-.title {
-  font-size: 20px;
-  font-weight: 600;
- 
-}
-
-.description {
-  font-size: 14px;
- 
-}
-
-.price {
-  font-size: 18px;
-  font-weight: 700;
-
-} 
