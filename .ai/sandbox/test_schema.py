@@ -1,4 +1,4 @@
-"""Check the four-file uSync baseline without CMS access or credentials."""
+"""Check the homepage uSync baseline without CMS access or credentials."""
 import json
 from pathlib import Path
 import unittest
@@ -11,13 +11,18 @@ ROOT = Path(__file__).parent / "schema" / "uSync" / "v17"
 class PageSchema(unittest.TestCase):
     def setUp(self):
         files = sorted(ROOT.rglob("*.config"))
-        self.assertEqual(len(files), 4)
+        self.assertEqual(len(files), 14)
         self.types = {}
         for file in files:
             node = ET.parse(file).getroot()
             self.assertIn(node.tag, ("ContentType", "DataType"))
             self.types[node.attrib["Alias"]] = node
-        self.assertEqual(set(self.types), {"homePage", "heroBlock", "productListingBlock", "Page Blocks"})
+        self.assertEqual(set(self.types), {
+            "homePage", "heroBlock", "productListingBlock", "Page Blocks",
+            "benefitsBlock", "faqBlock", "imageTextBlock", "ctaBlock",
+            "faqItem", "benefitItem", "Benefit Items", "FAQ Items",
+            "Benefit Icons", "Image Position",
+        })
 
     def test_block_list(self):
         page = self.types["homePage"]
@@ -31,7 +36,20 @@ class PageSchema(unittest.TestCase):
         self.assertEqual(editor.findtext("Info/EditorAlias"), "Umbraco.BlockList")
         blocks = json.loads(editor.findtext("Config"))["blocks"]
         self.assertCountEqual([b["contentElementTypeKey"] for b in blocks],
-                              [self.types[a].attrib["Key"] for a in ("heroBlock", "productListingBlock")])
+                              [self.types[a].attrib["Key"] for a in ("heroBlock", "productListingBlock", "benefitsBlock", "faqBlock", "imageTextBlock", "ctaBlock")])
+
+    def test_nested_blocks(self):
+        for parent, field, editor, child, limit in [
+            ("benefitsBlock", "benefits", "Benefit Items", "benefitItem", 4),
+            ("faqBlock", "questions", "FAQ Items", "faqItem", 12),
+        ]:
+            prop = self.types[parent].find(f"GenericProperties/GenericProperty[Alias='{field}']")
+            self.assertEqual(prop.findtext("Definition"), self.types[editor].get("Key"))
+            config = json.loads(self.types[editor].findtext("Config"))
+            self.assertEqual(config["validationLimit"], {"min": 1, "max": limit})
+            self.assertEqual([b["contentElementTypeKey"] for b in config["blocks"]],
+                             [self.types[child].get("Key")])
+            self.assertEqual(self.types[child].findtext("Info/IsElement"), "true")
 
     def test_fields(self):
         for alias, expected in {
