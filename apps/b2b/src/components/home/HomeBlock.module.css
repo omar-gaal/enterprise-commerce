@@ -1,0 +1,79 @@
+.hero, .feature, .faq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+}
+
+.hero, .feature, .cta {
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #f5f2ea;
+}
+
+.hero, .cta {
+  background: #143649;
+  color: #fff;
+}
+
+.copy, .cta {
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.copy h1 {
+  font-size: clamp(2.25rem, 4.6vw, 3.9rem);
+  line-height: 1.04;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+
+.copy h2, .faq h2, .benefits h2, .catalogue > div:first-child h2, .cta h2 {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.copy p, .benefits p, .faq p, .cta p {
+  margin-top: .75rem;
+  line-height: 1.6;
+  max-width: 48ch;
+}
+
+.copy a { margin-top: 1.5rem; }
+.hero a, .cta a { background: #ffce89; color: #143649; }
+.hero a:hover, .cta a:hover { background: #ffe2b7; color: #143649; }
+.hero img { width: 100%; height: 100%; object-fit: cover; }
+.feature img { justify-self: center; margin: 2rem 0; max-width: 85%; height: auto; }
+.feature[data-side="left"] img { order: -1; }
+
+.benefits ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+  list-style: none;
+}
+
+.benefits li { border-top: 2px solid #d5e0e3; padding-top: 1.25rem; }
+.benefits strong { display: block; margin-top: .8rem; font-size: 1.2rem; }
+.benefits svg { color: #22695f; }
+.catalogue { scroll-margin-top: 6rem; }
+.catalogue > div:first-child, .cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.catalogue > div:first-child { margin-bottom: 1.5rem; }
+.catalogue > div:first-child a { text-decoration: underline; text-underline-offset: .25em; }
+.faq { align-items: start; gap: 1.5rem; }
+.faq details { border-bottom: 1px solid #c9d5d9; padding: 1.1rem 0; }
+.faq summary { cursor: pointer; font-weight: 600; }
+
+@media (max-width: 720px) {
+  .hero, .feature, .faq { grid-template-columns: minmax(0, 1fr); }
+  .hero img { height: auto; }
+  .feature img { order: -1; margin-bottom: 0; }
+}
